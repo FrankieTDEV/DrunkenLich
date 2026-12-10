@@ -1,18 +1,27 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
-public class UnitScript : MonoBehaviour
+public class unitScript : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    private float speed = 5;
+    private GameObject enemyBase;
+
+    private void Start()
     {
-        
+        if(gameObject.CompareTag("Ally"))
+        {
+            enemyBase = GameObject.Find("EnemyBase");
+        }
+        else
+        {
+            enemyBase = GameObject.Find("HomeBase");
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        transform.position = Vector2.MoveTowards(transform.position, enemyBase.transform.position, speed * Time.deltaTime);
     }
 }
