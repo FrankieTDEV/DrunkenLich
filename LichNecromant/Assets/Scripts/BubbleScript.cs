@@ -8,6 +8,8 @@ public class BubbleScript : MonoBehaviour
     private float lifeSpan;
     private float age = 0;
     private SpriteRenderer sp;
+    [SerializeField] private GameObject Ally;
+     private GameObject spawnPoint;
 
     private void Start()
     {   
@@ -15,7 +17,9 @@ public class BubbleScript : MonoBehaviour
         sp = GetComponent<SpriteRenderer>();
         lifeSpan = Random.Range(1, 3);
         rb2d.gravityScale = (lifeSpan / 3f) * -1;
+        spawnPoint = GameObject.Find("spawnPointAlly");
         Destroy(gameObject,lifeSpan);
+
         
     }
 
@@ -25,6 +29,17 @@ public class BubbleScript : MonoBehaviour
         float color = age / lifeSpan;
          sp.color = new Color(0,color,0);
         Debug.Log(color);
+    }
+
+    private void OnMouseDown()
+    {
+        Destroy(gameObject);
+        if(spawnPoint != null)
+        {
+            Instantiate(Ally,spawnPoint.transform.position,transform.rotation);
+        }
+
+       
     }
 
 

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5918792333701851463}
   - component: {fileID: 8345827128156983422}
   - component: {fileID: 1518472511942208761}
+  - component: {fileID: -1216326820229678675}
   m_Layer: 0
   m_Name: Bubble
   m_TagString: Untagged
@@ -125,3 +126,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8787368d4a6d345489438e1ad9e1c6fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Ally: {fileID: 1452172678601860105, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
+  spawnPoint: {fileID: 1600137434692967394, guid: ee3b7adce9fb76e45ad283b9874bbd35, type: 3}
+--- !u!58 &-1216326820229678675
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7323461304977574892}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
