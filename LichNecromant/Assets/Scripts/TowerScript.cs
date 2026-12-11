@@ -17,4 +17,6 @@ public class TowerScript : MonoBehaviour
     {
         Instantiate(bubble,gorlishko.transform.position,transform.rotation);
     }
+
+    
 }
