@@ -698,11 +698,25 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 389043473}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8872126ce354b34cb981fc505bb985e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &888855840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389043473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 707d84409bbde554cae3ff8bcf74d148, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTower: 0
+  hp: 15
 --- !u!1 &972905366
 GameObject:
   m_ObjectHideFlags: 0
@@ -1211,8 +1225,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -4279682443056162116, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
+      propertyPath: speed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4279682443056162116, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
       propertyPath: canMove
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 974056113690834676, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
+      propertyPath: m_Material
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 1452172678601860105, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
       propertyPath: m_Name
@@ -1220,7 +1242,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6284386309240648950, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.419498
+      value: -5.61
       objectReference: {fileID: 0}
     - target: {fileID: 6284386309240648950, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1269,6 +1291,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1452172678601860105, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
       insertIndex: -1
       addedObject: {fileID: 888855835}
+    - targetCorrespondingSourceObject: {fileID: 1452172678601860105, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 888855840}
   m_SourcePrefab: {fileID: 100100000, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
 --- !u!1 &1532543219 stripped
 GameObject:
@@ -1342,6 +1367,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
+--- !u!114 &1532543228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1532543219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 707d84409bbde554cae3ff8bcf74d148, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTower: 0
+  hp: 15
 --- !u!1 &1712483340
 GameObject:
   m_ObjectHideFlags: 0
@@ -1436,8 +1475,16 @@ PrefabInstance:
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 8659486253239276599, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
+      propertyPath: speed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8659486253239276599, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
       propertyPath: canMove
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8659486253239276599, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
+      propertyPath: direction
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 8659486253239276599, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
       propertyPath: m_Enabled
@@ -1445,7 +1492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8713207648154824121, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5448707
+      value: 6.15
       objectReference: {fileID: 0}
     - target: {fileID: 8713207648154824121, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1496,6 +1543,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3894435169547196654, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1532543224}
+    - targetCorrespondingSourceObject: {fileID: 3894435169547196654, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1532543228}
   m_SourcePrefab: {fileID: 100100000, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
 --- !u!1 &1805390239
 GameObject:
