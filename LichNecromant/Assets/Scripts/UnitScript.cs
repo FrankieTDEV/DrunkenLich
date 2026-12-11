@@ -5,11 +5,20 @@ using UnityEngine;
 
 public class unitScript : MonoBehaviour
 {
-    private float speed = 5;
+    [Header("func's")]
+    public bool canMove;
+
+    [Header("links")]
+    private Rigidbody2D _rb;
     private GameObject enemyBase;
+
+    [Header("stats")]
+    [SerializeField] private float speed = 5;
 
     private void Start()
     {
+        _rb = GetComponent<Rigidbody2D>();
+
         if(gameObject.CompareTag("Ally"))
         {
             enemyBase = GameObject.Find("EnemyBase");
@@ -22,6 +31,7 @@ public class unitScript : MonoBehaviour
 
     private void Update()
     {
-        transform.position = Vector2.MoveTowards(transform.position, enemyBase.transform.position, speed * Time.deltaTime);
+        /*if (canMove)*/
+        _rb.velocity = new Vector2(speed, transform.position.y);
     }
 }
