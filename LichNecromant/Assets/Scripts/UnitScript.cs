@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class unitScript : MonoBehaviour
+public class UnitScript : MonoBehaviour
 {
     [Header("func's")]
     public bool canMove = true;
-    [SerializeField] private int direction = 1;
+    public int direction = 1;
 
     [Header("links")]
     private TkingDamage _tkingDamage;
     private Rigidbody2D _rb;
 
     [Header("stats")]
-    [SerializeField] private int damage = 5; //ñ.3 = 0, ñ.2 = 2, ñ.1 = 5
-    [SerializeField] private float speed = 5;
+    [SerializeField] private int damage = 5; //ï¿½.3 = 0, ï¿½.2 = 2, ï¿½.1 = 5
+    [SerializeField] private float speed;
 
     private void Start()
     {
@@ -25,16 +25,29 @@ public class unitScript : MonoBehaviour
 
     private void Update()
     {
-        _rb.velocity = new Vector2(speed * direction, transform.position.y);
+        if(canMove)
+        {
+             _rb.velocity = new Vector2(speed * direction, _rb.velocity.y);
+        }
+       
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
         GameObject collided = collision.gameObject;
 
-        if(collision.gameObject.CompareTag("Enemy"))
+        if(collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("Ally"))
         {
-            _tkingDamage.TakeDamage(damage);
+
+            TkingDamage enemyDamage = collided.GetComponent<TkingDamage>();
+
+            if(enemyDamage != null)
+            {
+                enemyDamage.TakeDamage(damage,transform.position);
+            }
+            _tkingDamage.KnockBack(collision.transform.position);
+
+
         }
     }
 }

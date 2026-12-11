@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class StopOnCollision : MonoBehaviour
 {
-    private unitScript _unitScript;
+    private UnitScript _unitScript;
     private void Awake()
     {
-        _unitScript = GetComponent<unitScript>();
+        _unitScript = GetComponent<UnitScript>();
     }
 
     void Update()
