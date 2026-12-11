@@ -29,17 +29,18 @@ public class TkingDamage : MonoBehaviour
         _unitScript.canMove = true;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        if(Input.GetKeyDown(KeyCode.Space))
-        {
-            _unitScript.canMove = false;
-        Vector2 direction = new Vector2(-_unitScript.direction,0);
-        rb.AddForce(new Vector2(10,0), ForceMode2D.Force);
-        Invoke(nameof(EnableMovement), 0.3f);
+        
+        
+          
+        if(hp <= 0)
+            {
+               Die(); 
+            }
 
         }
-    }
+    
 
     public void KnockBack(Vector2 attackerPosition)
     {
@@ -48,6 +49,11 @@ public class TkingDamage : MonoBehaviour
           Vector2 direction = new Vector2(knockBackDir,0.2f);
           rb.AddForce(direction.normalized * 10, ForceMode2D.Impulse);
            CancelInvoke(nameof(EnableMovement));
-    Invoke(nameof(EnableMovement), 3f);
+    Invoke(nameof(EnableMovement), 5f);
+    }
+
+    private void Die()
+    {
+        Destroy(gameObject);
     }
 }
