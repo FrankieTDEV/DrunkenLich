@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class TkingDamage : MonoBehaviour
 {
@@ -9,6 +11,8 @@ public class TkingDamage : MonoBehaviour
     private UnitScript _unitScript;
     private bool isWaiting = false;
     [SerializeField] private int shield;
+    [SerializeField] private TMP_Text hpText;
+    [SerializeField] private TMP_Text shieldText;
 
     private void Start()
     {
@@ -25,12 +29,9 @@ public class TkingDamage : MonoBehaviour
             if (shield > 0)
             {
                 int remainingdamage = damage - shield;
-                shield = Mathf.Max(0, shield - damage);
+                shield = Mathf.Max(0, shield - damage * 2);
 
                 if (remainingdamage > 0) hp -= remainingdamage * 2;
-                
-
-                
             }
             else
             {
@@ -62,7 +63,8 @@ public class TkingDamage : MonoBehaviour
                Die(); 
             }
 
-        }
+        DisplayHealthAndShield();
+    }
     
 
     public void KnockBack(Vector2 attackerPosition)
@@ -97,5 +99,16 @@ public class TkingDamage : MonoBehaviour
     private void Die()
     {
         Destroy(gameObject);
+    }
+
+    private void DisplayHealthAndShield()
+    {
+        if(isTower)
+        {
+            int precenthp = hp / 20 * 100;
+            hpText.text = precenthp.ToString() + "%";
+
+            shieldText.text = shield.ToString() + "%";
+        }
     }
 }

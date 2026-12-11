@@ -45,7 +45,7 @@ public class UnitScript : MonoBehaviour
         int otherLayer = collided.layer;
 
         bool canAttack =
-            (myLayer == allyLayer && (otherLayer == enemyLayer || otherLayer == enemyLayer)) ||
+            (myLayer == allyLayer && (otherLayer == enemyLayer || otherLayer == enemyTower)) ||
             (myLayer == enemyLayer && (otherLayer == allyLayer || otherLayer == allyTower));
 
         if(canAttack)
