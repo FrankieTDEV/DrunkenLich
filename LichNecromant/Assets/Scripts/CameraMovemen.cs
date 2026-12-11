@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class CameraMovement : MonoBehaviour
 {
+
+    [SerializeField] private BoxCollider2D camBounds;
     public float moveSpeed = 5f;
     public float dragSpeed = 1f;
     public float edgeScrollSpeed = 5f;
@@ -29,6 +31,7 @@ public class CameraMovement : MonoBehaviour
         HandleMouseDrag();
         HandleEdgeScroll();
         HandleZoom();
+        ClampCamera();
     }
 
     void HandleMouseDrag()
@@ -76,5 +79,27 @@ public class CameraMovement : MonoBehaviour
             cam.orthographicSize -= scroll * zoomSpeed;
             cam.orthographicSize = Mathf.Clamp(cam.orthographicSize, minZoom, maxZoom);
         }
+    }
+
+    private void ClampCamera()
+    {
+        float cameraHeight = cam.orthographicSize;
+
+        float cameraWidth = cameraHeight * cam.aspect;
+
+        Bounds bounds = camBounds.bounds;
+
+        float minX = bounds.min.x + cameraWidth;
+        float maxX = bounds.max.x - cameraWidth;
+
+        float minY = bounds.min.y + cameraHeight;
+        float maxY = bounds.max.y - cameraHeight;
+
+
+        float x = minX > maxX ? bounds.center.x : Mathf.Clamp(transform.position.x, minX, maxX);
+
+        float y = minY > maxY ? bounds.center.y :Mathf.Clamp(transform.position.y,minY, maxY);
+
+        transform.position = new Vector3(x,y,transform.position.z);
     }
 }
