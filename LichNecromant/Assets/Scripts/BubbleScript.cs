@@ -16,7 +16,7 @@ public class BubbleScript : MonoBehaviour
         rb2d = GetComponent<Rigidbody2D>();
         sp = GetComponent<SpriteRenderer>();
         lifeSpan = Random.Range(1, 3);
-        rb2d.gravityScale = (lifeSpan / 3f) * -1;
+        rb2d.gravityScale = (lifeSpan / 1.5f) * -1;
         spawnPoint = GameObject.Find("spawnPointAlly");
         Destroy(gameObject,lifeSpan);
 
