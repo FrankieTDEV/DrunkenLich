@@ -35,19 +35,33 @@ public class UnitScript : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         GameObject collided = collision.gameObject;
+        int allyLayer = LayerMask.NameToLayer("Ally");
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        int allyTower = LayerMask.NameToLayer("AllyTower");
+        int enemyTower = LayerMask.NameToLayer("EnemyTower");
 
-        if(collision.gameObject.CompareTag("Enemy") || collision.gameObject.CompareTag("Ally"))
+
+        int myLayer = gameObject.layer;
+        int otherLayer = collided.layer;
+
+        bool canAttack =
+            (myLayer == allyLayer && (otherLayer == enemyLayer || otherLayer == enemyLayer)) ||
+            (myLayer == enemyLayer && (otherLayer == allyLayer || otherLayer == allyTower));
+
+        if(canAttack)
         {
 
             TkingDamage enemyDamage = collided.GetComponent<TkingDamage>();
 
-            if(enemyDamage != null)
+            if(enemyDamage != null && enemyDamage.isTower)
             {
-                enemyDamage.TakeDamage(damage,transform.position);
+                enemyDamage.TakeDamage(damage, transform.position);
+                Destroy(gameObject);
             }
-            _tkingDamage.KnockBack(collision.transform.position);
-
-
+            else
+            {
+                enemyDamage.TakeDamage(damage, transform.position);
+            }
         }
     }
 }

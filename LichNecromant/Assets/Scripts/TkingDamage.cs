@@ -7,6 +7,8 @@ public class TkingDamage : MonoBehaviour
     public bool isTower;
     private Rigidbody2D rb;
     private UnitScript _unitScript;
+    private bool isWaiting = false;
+    [SerializeField] private int shield;
 
     private void Start()
     {
@@ -18,20 +20,41 @@ public class TkingDamage : MonoBehaviour
 
     public void TakeDamage(int damage, Vector2 attackerPosition)
     {
-        if (isTower) hp -= damage * 2;
-        else hp -= damage;
-      KnockBack(attackerPosition);
+        if (isTower)
+        {
+            if (shield > 0)
+            {
+                int remainingdamage = damage - shield;
+                shield = Mathf.Max(0, shield - damage);
+
+                if (remainingdamage > 0) hp -= remainingdamage * 2;
+                
+
+                
+            }
+            else
+            {
+                hp -= damage * 2;
+            }
+            
+        }
+        else
+        {
+            hp -= damage;
+            KnockBack(attackerPosition);
+        }
+            
 
     }
 
-    private void EnableMovement()
-    {
-        _unitScript.canMove = true;
-    }
+   
 
     private void FixedUpdate()
     {
-        
+        if(isWaiting)
+        {
+            rb.velocity = Vector2.zero;
+        }
         
           
         if(hp <= 0)
@@ -46,12 +69,31 @@ public class TkingDamage : MonoBehaviour
     {
         _unitScript.canMove = false;
         float knockBackDir = Mathf.Sign(transform.position.x - attackerPosition.x);
-          Vector2 direction = new Vector2(knockBackDir,0.2f);
-          rb.AddForce(direction.normalized * 10, ForceMode2D.Impulse);
-           CancelInvoke(nameof(EnableMovement));
-    Invoke(nameof(EnableMovement), 5f);
+          Vector2 direction = new Vector2(knockBackDir,0f);
+        rb.velocity = Vector2.zero;
+          rb.AddForce(direction.normalized * 25, ForceMode2D.Impulse);
+
+        CancelInvoke(nameof(StopKnockBack));
+        CancelInvoke(nameof(EnableMovement));
+        
+        Invoke(nameof(StopKnockBack), 0.2f);
+        Invoke(nameof(EnableMovement), 0.5f);
     }
 
+    private void EnableMovement()
+    {
+       // rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+       // rb.velocity = Vector2.zero;
+        isWaiting = false; 
+        _unitScript.canMove = true;
+    }
+
+    private void StopKnockBack()
+    {
+        isWaiting = true;
+        rb.velocity = new Vector2(0f,rb.velocity.y);
+       // rb.constraints = RigidbodyConstraints2D.FreezeAll;
+    }
     private void Die()
     {
         Destroy(gameObject);

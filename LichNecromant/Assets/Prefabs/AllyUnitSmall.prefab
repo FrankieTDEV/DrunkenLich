@@ -13,8 +13,9 @@ GameObject:
   - component: {fileID: 974056113690834676}
   - component: {fileID: -4279682443056162116}
   - component: {fileID: 5001919219361853881}
-  - component: {fileID: -4809264216717683982}
-  m_Layer: 0
+  - component: {fileID: 1125908656570094217}
+  - component: {fileID: 2093923574715482594}
+  m_Layer: 3
   m_Name: AllyUnitSmall
   m_TagString: Ally
   m_Icon: {fileID: 0}
@@ -135,10 +136,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04b506c00514d7a4baf9c7856ec1ad0f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canMove: 0
+  canMove: 1
   direction: 1
   damage: 5
-  speed: 3
+  speed: 2
 --- !u!50 &5001919219361853881
 Rigidbody2D:
   serializedVersion: 4
@@ -164,9 +165,21 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
---- !u!114 &-4809264216717683982
+--- !u!114 &1125908656570094217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452172678601860105}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8872126ce354b34cb981fc505bb985e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2093923574715482594
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -175,6 +188,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 1452172678601860105}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8872126ce354b34cb981fc505bb985e, type: 3}
+  m_Script: {fileID: 11500000, guid: 707d84409bbde554cae3ff8bcf74d148, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTower: 0
+  hp: 15
