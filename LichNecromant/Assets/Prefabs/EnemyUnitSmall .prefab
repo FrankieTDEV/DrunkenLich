@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 8713207648154824121}
   - component: {fileID: 7646636327504337916}
   - component: {fileID: 8659486253239276599}
+  - component: {fileID: 6838576831051397295}
   m_Layer: 0
   m_Name: 'EnemyUnitSmall '
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -95,5 +96,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04b506c00514d7a4baf9c7856ec1ad0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canMove: 0
+  speed: 5
+--- !u!114 &6838576831051397295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3894435169547196654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8872126ce354b34cb981fc505bb985e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

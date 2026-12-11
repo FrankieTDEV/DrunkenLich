@@ -6,11 +6,12 @@ using UnityEngine;
 public class unitScript : MonoBehaviour
 {
     [Header("func's")]
-    public bool canMove;
+    public bool canMove = true;
+
+    private bool isAlly;
 
     [Header("links")]
     private Rigidbody2D _rb;
-    private GameObject enemyBase;
 
     [Header("stats")]
     [SerializeField] private float speed = 5;
@@ -21,17 +22,24 @@ public class unitScript : MonoBehaviour
 
         if(gameObject.CompareTag("Ally"))
         {
-            enemyBase = GameObject.Find("EnemyBase");
+            isAlly = true;
         }
         else
         {
-            enemyBase = GameObject.Find("HomeBase");
+            isAlly = false;
         }
     }
 
     private void Update()
     {
-        /*if (canMove)*/
-        _rb.velocity = new Vector2(speed, transform.position.y);
+        if(canMove && isAlly)
+        {
+            _rb.velocity = new Vector2(speed, transform.position.y);
+        }
+        else if(canMove && !isAlly)
+        {
+            _rb.velocity = new Vector2(-speed, transform.position.y);
+        }
+        
     }
 }
