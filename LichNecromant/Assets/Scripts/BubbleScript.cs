@@ -27,7 +27,7 @@ public class BubbleScript : MonoBehaviour
     {
         age += Time.deltaTime;
         float color = age / lifeSpan;
-         sp.color = new Color(0,color,0);
+         sp.color = new Color(color,255,255);
     }
 
     private void OnMouseDown()
