@@ -26,4 +26,19 @@ public class PudleScript : MonoBehaviour
             _sr.color = new Color(1f, 1f, 1f, transparency);
         }
     }
+
+    public void GetMessage()
+    {
+        InvokeRepeating(nameof(Disappear), 0.1f, 0.1f);
+    }
+
+    public void Disappear()
+    {
+        if (transparency >= 0)
+        {
+            transparency -= 0.05f;
+            _sr.color = new Color(1f, 1f, 1f, transparency);
+        }
+        else Destroy(gameObject);
+    }
 }

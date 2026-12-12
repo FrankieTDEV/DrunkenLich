@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class BeerCollecting : MonoBehaviour
 {
+    private PudleScript _pudleScript;
+
     private UnitScript _unitScript;
     public int BeerHeld = 0;
 
@@ -16,6 +18,7 @@ public class BeerCollecting : MonoBehaviour
     {
         if (collision.gameObject.name == "BeerPuddle")
         {
+            _pudleScript = collision.gameObject.GetComponent<PudleScript>();
             _unitScript.canMove = false;
             if (BeerHeld <= 24) InvokeRepeating(nameof(CollectBeer), 0.1f, 0.1f);
         }
@@ -35,5 +38,6 @@ public class BeerCollecting : MonoBehaviour
     {
         _unitScript.canMove = true;
         _unitScript.ChangeDirection();
+        if(_pudleScript != null) _pudleScript.GetMessage();
     }
 }
