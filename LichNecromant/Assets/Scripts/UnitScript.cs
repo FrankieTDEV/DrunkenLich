@@ -10,6 +10,7 @@ public class UnitScript : MonoBehaviour
     public int direction = 1;
 
     [Header("links")]
+    private SpriteRenderer _spriteRenderer;
     private TkingDamage _tkingDamage;
     private Rigidbody2D _rb;
 
@@ -19,6 +20,7 @@ public class UnitScript : MonoBehaviour
 
     private void Start()
     {
+        _spriteRenderer = GetComponent<SpriteRenderer>();
         _tkingDamage = GetComponent<TkingDamage>();
         _rb = GetComponent<Rigidbody2D>();
     }
@@ -63,5 +65,12 @@ public class UnitScript : MonoBehaviour
                 enemyDamage.TakeDamage(damage, transform.position);
             }
         }
+    }
+
+    public void ChangeDirection()
+    {
+        _spriteRenderer.flipX = true;
+        direction = -1;
+        speed = 5;
     }
 }

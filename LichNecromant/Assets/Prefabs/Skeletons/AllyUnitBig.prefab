@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 2093923574715482594}
   - component: {fileID: 5669025362586697019}
   - component: {fileID: 5162051474214112068}
+  - component: {fileID: 3866638256524653655}
+  - component: {fileID: 2022348500726164103}
   m_Layer: 3
   m_Name: AllyUnitBig
   m_TagString: Ally
@@ -228,3 +230,28 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.9146347, y: 0.9160223}
   m_EdgeRadius: 0
+--- !u!114 &3866638256524653655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452172678601860105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4dd31d71848574cacb22b1a978e710, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BeerHeld: 0
+--- !u!114 &2022348500726164103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452172678601860105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f49407361db38d1478f32fc73195a8ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

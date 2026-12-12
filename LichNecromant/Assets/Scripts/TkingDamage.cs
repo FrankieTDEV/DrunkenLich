@@ -10,7 +10,7 @@ public class TkingDamage : MonoBehaviour
     private Rigidbody2D rb;
     private UnitScript _unitScript;
     private bool isWaiting = false;
-    [SerializeField] private int shield;
+    public int shield;
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text shieldText;
 
