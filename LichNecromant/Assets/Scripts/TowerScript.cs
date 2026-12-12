@@ -11,7 +11,7 @@ public class TowerScript : MonoBehaviour
 
     private void Start()
     {
-        InvokeRepeating("SpawnBubble",1,Random.Range(0.5f,2));
+        InvokeRepeating("SpawnBubble",1,Random.Range(1.5f,5));
     }
     private void SpawnBubble()
     {

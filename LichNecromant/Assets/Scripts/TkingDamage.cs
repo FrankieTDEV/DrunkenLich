@@ -43,7 +43,7 @@ public class TkingDamage : MonoBehaviour
         {
             hp -= damage;
             KnockBack(attackerPosition);
-        }
+        }   
             
 
     }
