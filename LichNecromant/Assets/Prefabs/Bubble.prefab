@@ -126,7 +126,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8787368d4a6d345489438e1ad9e1c6fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Ally: {fileID: 1452172678601860105, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
+  Ally:
+  - {fileID: 1452172678601860105, guid: 50812ee0c6d90e44ba1137c614e398fe, type: 3}
+  - {fileID: 1452172678601860105, guid: b0634846bafc6c94593697a2d53d8062, type: 3}
+  - {fileID: 1452172678601860105, guid: a07b5ce696856ec409f369a854a43577, type: 3}
 --- !u!58 &-1216326820229678675
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -161,4 +164,4 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.26304817

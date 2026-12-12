@@ -11,11 +11,12 @@ public class TowerScript : MonoBehaviour
 
     private void Start()
     {
-        InvokeRepeating("SpawnBubble",1,Random.Range(1,3));
+        InvokeRepeating("SpawnBubble",1,Random.Range(0.5f,2));
     }
     private void SpawnBubble()
     {
-        Instantiate(bubble,gorlishko.transform.position,transform.rotation);
+        Vector2 bubblePos = new Vector2(gorlishko.transform.position.x + Random.Range(-0.1f, 0.1f), gorlishko.transform.position.y);
+        Instantiate(bubble,bubblePos,transform.rotation);
     }
 
     
