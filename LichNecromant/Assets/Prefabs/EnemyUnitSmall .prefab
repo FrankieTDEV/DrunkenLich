@@ -105,7 +105,7 @@ MonoBehaviour:
   canMove: 1
   direction: -1
   damage: 5
-  speed: 2
+  speed: 1
 --- !u!114 &6838576831051397295
 MonoBehaviour:
   m_ObjectHideFlags: 0

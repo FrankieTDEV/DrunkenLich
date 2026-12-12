@@ -22,16 +22,14 @@ public class ProjectileBehavior : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("toched something");
         GameObject collidedWith = collision.gameObject;
         TkingDamage _tkingDamage;
         _tkingDamage = collidedWith.GetComponent<TkingDamage>();
-        if(collidedWith.gameObject.CompareTag("EnemyTower"))
-        {
-            Debug.Log("toched tower");
+        //if(collidedWith.gameObject.CompareTag("EnemyTower") && whoAmI == 1)
+        //{
             _tkingDamage.TakeDamage(damage, transform.position);
             Destroy(gameObject);
-        }
+        //}
         //else Destroy(gameObject);
     }
 }
