@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InitScript : MonoBehaviour
+public class InitScript: MonoBehaviour
 {
     [SerializeField] private GameObject panel;
 
@@ -15,5 +15,8 @@ public class InitScript : MonoBehaviour
     {
         panel.SetActive(false);
         Time.timeScale = 1f;
+
+
+
     }
 }
