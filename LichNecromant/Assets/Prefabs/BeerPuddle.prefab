@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3785668208403050860}
   m_Layer: 0
   m_Name: BeerPuddle
-  m_TagString: Untagged
+  m_TagString: BeerPuddle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

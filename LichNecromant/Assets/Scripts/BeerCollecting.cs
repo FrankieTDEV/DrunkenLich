@@ -24,7 +24,7 @@ public class BeerCollecting : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("BeerPuddle"));
+        if (collision.gameObject.CompareTag("BeerPuddle"))
         {
             _animator.SetBool("isAttacking", true);
             _pudleScript = collision.gameObject.GetComponent<PudleScript>();

@@ -5,6 +5,7 @@ public class CameraMovement : MonoBehaviour
 
     [SerializeField] private BoxCollider2D camBounds;
     public float moveSpeed = 5f;
+    public bool canMove = false;
     public float dragSpeed = 1f;
     public float edgeScrollSpeed = 5f;
     public int edgeSize = 10;
@@ -14,6 +15,7 @@ public class CameraMovement : MonoBehaviour
     public float maxZoom = 20f;
 
     public float smoothTime = 0.1f;
+    
 
     private Vector3 dragOrigin;
     private bool isDragging = false;
@@ -28,10 +30,14 @@ public class CameraMovement : MonoBehaviour
 
     void Update()
     {
-        HandleMouseDrag();
-        HandleEdgeScroll();
-        HandleZoom();
-        ClampCamera();
+        if(canMove)
+        {
+            HandleMouseDrag();
+            HandleEdgeScroll();
+            HandleZoom();
+            ClampCamera();
+        }
+        
     }
 
     void HandleMouseDrag()
