@@ -117,7 +117,7 @@ AnimatorController:
   - m_Name: healthAnim
     m_Type: 3
     m_DefaultFloat: 0
-    m_DefaultInt: 0
+    m_DefaultInt: 1
     m_DefaultBool: 0
     m_Controller: {fileID: 0}
   - m_Name: isAttacking
@@ -153,7 +153,7 @@ AnimatorStateMachine:
     m_Position: {x: 112.52985, y: 241.0051, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8686132542453815551}
-    m_Position: {x: 110, y: 300, z: 0}
+    m_Position: {x: 110, y: 360, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -9103179072995906690}
     m_Position: {x: 30, y: -60, z: 0}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class TkingDamage : MonoBehaviour
 {
@@ -68,6 +69,7 @@ public class TkingDamage : MonoBehaviour
             {
             _unitScript.canMove = false;
             Invoke(nameof(Die), 0.5f); 
+            
             }
 
         DisplayHealthAndShield();
@@ -113,6 +115,9 @@ public class TkingDamage : MonoBehaviour
         {
             Instantiate(beerPuddle, new Vector2(transform.position.x, -4.83f), Quaternion.identity);
         }
+        if(isTower) SceneManager.LoadScene(0);
+               
+
     }
 
     private void DisplayHealthAndShield()
