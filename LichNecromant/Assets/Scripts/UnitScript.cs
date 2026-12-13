@@ -60,7 +60,7 @@ public class UnitScript : MonoBehaviour
                 enemyDamage.TakeDamage(damage, transform.position);
                 Destroy(gameObject);
             }
-            else
+            else if (enemyDamage.gameObject.GetComponent<TkingDamage>() != null)
             {
                 enemyDamage.TakeDamage(damage, transform.position);
             }
