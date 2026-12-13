@@ -7,7 +7,17 @@ public class TowerScript : MonoBehaviour
     
     [SerializeField] private GameObject bubble;
     [SerializeField] private GameObject gorlishko;
-    private int wavesTime = 5;
+   
+
+    [System.Serializable]
+    public class Wave
+    {
+        public GameObject[] units;
+        public int unitsCount;
+        public int wavesTime;
+    }
+    [SerializeField] private Wave[] waves;
+    private int CurrentWave = 0;
 
    
     private void Start()
