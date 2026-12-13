@@ -45,7 +45,8 @@ public class BubbleScript : MonoBehaviour
         }
     }
 
-    private void OnMouseDown()
+
+    private void Pop()
     {
         Destroy(gameObject);
         if (spawnPoint != null)
@@ -54,5 +55,6 @@ public class BubbleScript : MonoBehaviour
             else if (difference >= 0.51f && difference < 0.75f) Instantiate(Ally[1], spawnPoint.transform.position, Quaternion.identity);
             else if (difference >= 0.75f) Instantiate(Ally[2], spawnPoint.transform.position, Quaternion.identity);
         }
+        
     }
 }
