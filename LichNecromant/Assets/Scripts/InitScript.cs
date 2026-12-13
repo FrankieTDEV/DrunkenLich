@@ -6,7 +6,7 @@ using TMPro;
 public class InitScript: MonoBehaviour
 {
     [SerializeField] private GameObject panel;
-    [SerializeField] private AudioSource aS => GameObject.Find("Sound").GetComponent<AudioSource>();
+    [SerializeField] private AudioSource aS; 
     private CameraMovement camMove => Camera.main.GetComponent<CameraMovement>();
     [SerializeField] private TMP_Text timerText;
     private float timer = 0f;
@@ -16,6 +16,8 @@ public class InitScript: MonoBehaviour
     {
         Time.timeScale = 0f;
         Invoke("ActivateRageMode", 120f);
+        aS = GameObject.Find("Sound").GetComponent<AudioSource>();
+
     }
 
     public void OnClick()
