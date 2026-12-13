@@ -22,7 +22,7 @@ public class PudleScript : MonoBehaviour
     {
         if (transparency <= 1)
         {
-            transparency += 0.05f;
+            transparency += 0.1f;
             _sr.color = new Color(1f, 1f, 1f, transparency);
         }
     }

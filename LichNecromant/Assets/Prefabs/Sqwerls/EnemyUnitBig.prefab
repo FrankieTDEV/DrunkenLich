@@ -119,10 +119,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isTower: 0
   shield: 0
+  beerPuddle: {fileID: 2345906569237000713, guid: 6901263a800748b4ea5794168527366c, type: 3}
   hpText: {fileID: 0}
   shieldText: {fileID: 0}
   sprites: []
-  hp: 15
+  hp: 5
 --- !u!50 &4710620320868680084
 Rigidbody2D:
   serializedVersion: 4

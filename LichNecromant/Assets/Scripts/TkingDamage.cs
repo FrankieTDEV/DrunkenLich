@@ -11,15 +11,17 @@ public class TkingDamage : MonoBehaviour
     private UnitScript _unitScript;
     private bool isWaiting = false;
     public int shield;
+    [SerializeField] private GameObject beerPuddle;
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text shieldText;
     [SerializeField] private Sprite[] sprites;
     private SpriteRenderer sp;
-
+    private Animator _animator;
 
     private void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        if(gameObject.GetComponent<Animator>() != null) _animator = GetComponent<Animator>();
+            rb = GetComponent<Rigidbody2D>();
         _unitScript = GetComponent<UnitScript>();
         sp = GetComponent<SpriteRenderer>();
     }
@@ -64,10 +66,13 @@ public class TkingDamage : MonoBehaviour
           
         if(hp <= 0)
             {
-               Die(); 
+            _unitScript.canMove = false;
+            Invoke(nameof(Die), 0.5f); 
             }
 
         DisplayHealthAndShield();
+
+        if (gameObject.GetComponent<Animator>() != null) _animator.SetInteger("healthAnim", hp);
     }
     
 
@@ -102,7 +107,12 @@ public class TkingDamage : MonoBehaviour
     }
     private void Die()
     {
+        CancelInvoke(nameof(EnableMovement));
         Destroy(gameObject);
+        if (beerPuddle != null)
+        {
+            Instantiate(beerPuddle, new Vector2(transform.position.x, -4.83f), Quaternion.identity);
+        }
     }
 
     private void DisplayHealthAndShield()
@@ -118,28 +128,10 @@ public class TkingDamage : MonoBehaviour
 
     private void UpdateSprites()
     {
-        switch (shield)
-        { 
-            case 100:
-             sp.sprite = sprites[0];
-              break;
-
-            case 70:
-                sp.sprite = sprites[1];
-                break;
-
-            case 50:
-                sp.sprite = sprites[2];
-                break;
-
-            case 20:
-                sp.sprite = sprites[3];
-                break;
-
-        }
-
-           
-
-
+        if (shield <= 0) sp.sprite = sprites[0];
+        else if (shield > 0 && shield < 26) sp.sprite = sprites[1];
+        else if (shield > 25 && shield < 51) sp.sprite = sprites[2];
+        else if (shield > 50 && shield < 76) sp.sprite = sprites[3];
+        else if (shield > 75) sp.sprite = sprites[4];
     }
 }

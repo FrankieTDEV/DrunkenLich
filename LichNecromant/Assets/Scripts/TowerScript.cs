@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TowerScript : MonoBehaviour
@@ -7,17 +8,20 @@ public class TowerScript : MonoBehaviour
     
     [SerializeField] private GameObject bubble;
     [SerializeField] private GameObject gorlishko;
-    [SerializeField] private GameObject enemySpawnPoint;
    
 
     [System.Serializable]
     public class Wave
     {
         public GameObject[] units;
-        public float spawnDelay;
+        public int unitsCount;
+        public int wavesTime;
     }
-    [SerializeField] private Wave[] waves;
 
+
+
+    [SerializeField] private Wave[] waves;
+    private int CurrentWave = 0;
 
    
     private void Start()
@@ -31,7 +35,7 @@ public class TowerScript : MonoBehaviour
         }
         else if(gameObject.layer == enemyTower)
         {
-            StartCoroutine(SpawnWaves());
+            InvokeRepeating("SpawnWaves", 1, waves[CurrentWave].wavesTime);
         }
        
     }
@@ -42,22 +46,9 @@ public class TowerScript : MonoBehaviour
     }
 
 
-    private IEnumerator SpawnWaves()
+    private void SpawnWaves()
     {
-       while(true)
-        {
-            Wave randomWave = waves[Random.Range(0,waves.Length)];
 
-
-            foreach(GameObject unit in randomWave.units)
-            {
-                Instantiate(unit, enemySpawnPoint.transform.position, transform.rotation);
-
-                yield return new WaitForSeconds(randomWave.spawnDelay);
-            }
-
-            yield return new WaitForSeconds(randomWave.spawnDelay);
-        }
     }
     
 }

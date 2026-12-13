@@ -45,8 +45,7 @@ public class BubbleScript : MonoBehaviour
         }
     }
 
-
-    private void Pop()
+    private void OnMouseDown()
     {
         Destroy(gameObject);
         if (spawnPoint != null)
