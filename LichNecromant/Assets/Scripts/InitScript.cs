@@ -10,10 +10,12 @@ public class InitScript: MonoBehaviour
     private CameraMovement camMove => Camera.main.GetComponent<CameraMovement>();
     [SerializeField] private TMP_Text timerText;
     private float timer = 0f;
+    TowerScript tw = GameObject.Find("EnemyBase").GetComponent<TowerScript>();
 
     private void Awake()
     {
         Time.timeScale = 0f;
+        Invoke("ActivateRageMode", 120f);
     }
 
     public void OnClick()
@@ -31,7 +33,10 @@ public class InitScript: MonoBehaviour
         int minutes = Mathf.FloorToInt(timer / 60f);
         int seconds = Mathf.FloorToInt(timer % 60f);
         timerText.text = ($"{minutes} : {seconds}");
+    }
 
-
+    private void ActivateRageMode()
+    {
+        tw.SetCoolDown(2f);
     }
 }

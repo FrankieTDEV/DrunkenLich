@@ -78,4 +78,11 @@ public class TowerScript : MonoBehaviour
             CurrentWave = 0;
         }
     }
+
+
+    public void SetCoolDown(float newCoolDown)
+    {
+        CancelInvoke("SpawnWaves");
+        InvokeRepeating("SpawnWaves", newCoolDown, newCoolDown);
+    }
 }
