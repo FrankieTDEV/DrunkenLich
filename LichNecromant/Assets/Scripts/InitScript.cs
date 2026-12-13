@@ -10,14 +10,14 @@ public class InitScript: MonoBehaviour
     private CameraMovement camMove => Camera.main.GetComponent<CameraMovement>();
     [SerializeField] private TMP_Text timerText;
     private float timer = 0f;
-    TowerScript tw = GameObject.Find("EnemyBase").GetComponent<TowerScript>();
+    TowerScript tw;
 
     private void Awake()
     {
         Time.timeScale = 0f;
         Invoke("ActivateRageMode", 120f);
         aS = GameObject.Find("Sound").GetComponent<AudioSource>();
-
+        tw = GameObject.Find("EnemyBase").GetComponent<TowerScript>();
     }
 
     public void OnClick()
