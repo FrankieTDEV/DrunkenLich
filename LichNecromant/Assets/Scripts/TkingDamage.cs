@@ -77,7 +77,7 @@ public class TkingDamage : MonoBehaviour
         float knockBackDir = Mathf.Sign(transform.position.x - attackerPosition.x);
           Vector2 direction = new Vector2(knockBackDir,0f);
         rb.velocity = Vector2.zero;
-          rb.AddForce(direction.normalized * 25, ForceMode2D.Impulse);
+          rb.AddForce(direction.normalized * 8, ForceMode2D.Impulse);
 
         CancelInvoke(nameof(StopKnockBack));
         CancelInvoke(nameof(EnableMovement));

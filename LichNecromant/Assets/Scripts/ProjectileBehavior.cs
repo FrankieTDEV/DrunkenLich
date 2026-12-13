@@ -5,6 +5,7 @@ using UnityEngine;
 public class ProjectileBehavior : MonoBehaviour
 {
     [SerializeField]private int throwForce;
+    
 
     [SerializeField] private int whoAmI = 1;
 
@@ -27,8 +28,12 @@ public class ProjectileBehavior : MonoBehaviour
         _tkingDamage = collidedWith.GetComponent<TkingDamage>();
         //if(collidedWith.gameObject.CompareTag("EnemyTower") && whoAmI == 1)
         //{
+        if(_tkingDamage != null)
+        {
             _tkingDamage.TakeDamage(damage, transform.position);
             Destroy(gameObject);
+        }
+            
         //}
         //else Destroy(gameObject);
     }

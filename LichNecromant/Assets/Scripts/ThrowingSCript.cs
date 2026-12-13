@@ -6,6 +6,8 @@ public class ThrowingSCript : MonoBehaviour
 {
     private UnitScript _unitScript;
 
+    private int targetsInRange;
+
     [SerializeField] private GameObject muzzle;
     [SerializeField] private GameObject projectile;
 
@@ -17,13 +19,29 @@ public class ThrowingSCript : MonoBehaviour
 
     public void Throw()
     {
-        _unitScript.canMove = false;
+        if(targetsInRange <= 0) return;
+        
+           _unitScript.canMove = false;
         Instantiate(projectile, muzzle.transform.position, Quaternion.identity);
-        Invoke(nameof(EnableMovement), 2);
+        Invoke(nameof(EnableMovement), 2); 
+        
+        
     }
 
     private void EnableMovement()
     {
         _unitScript.canMove = true;
     }
+
+    private void OnTriggerEnter2D(Collider2D col)
+    {
+        if(col.gameObject.CompareTag("Ally") || col.gameObject.CompareTag("Enemy"))    targetsInRange++;
+    }
+
+    private void OnTriggerExit2D(Collider2D col)
+    {
+         if(col.gameObject.CompareTag("Ally") || col.gameObject.CompareTag("Enemy")) targetsInRange--;
+     
+    }
+
 }

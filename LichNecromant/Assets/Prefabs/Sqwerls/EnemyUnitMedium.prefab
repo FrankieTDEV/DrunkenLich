@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 8713207648154824121}
   - component: {fileID: 7646636327504337916}
   - component: {fileID: 8659486253239276599}
-  - component: {fileID: 6838576831051397295}
   - component: {fileID: -1723096956421934159}
   - component: {fileID: 4710620320868680084}
   - component: {fileID: 7501802862259184438}
   - component: {fileID: 5396874404610250789}
   - component: {fileID: 6445248654938283454}
+  - component: {fileID: 652418705260511567}
   m_Layer: 6
   m_Name: EnemyUnitMedium
   m_TagString: Enemy
@@ -80,7 +80,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: -64934681, guid: ed2f7970c88be164581ed808a60da129, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
@@ -108,18 +108,6 @@ MonoBehaviour:
   direction: -1
   damage: 3
   speed: 0.5
---- !u!114 &6838576831051397295
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3894435169547196654}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8872126ce354b34cb981fc505bb985e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &-1723096956421934159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +124,7 @@ MonoBehaviour:
   shield: 0
   hpText: {fileID: 0}
   shieldText: {fileID: 0}
+  sprites: []
   hp: 15
 --- !u!50 &4710620320868680084
 Rigidbody2D:
@@ -244,6 +233,41 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   muzzle: {fileID: 9184868345656075685}
   projectile: {fileID: 5606664333604026102, guid: 93e4ea75061fdc34d977664382a13cfb, type: 3}
+--- !u!58 &652418705260511567
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3894435169547196654}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 20
 --- !u!1 &9184868345656075685
 GameObject:
   m_ObjectHideFlags: 0

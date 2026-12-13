@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1223477630942775437}
   - component: {fileID: 7236297700905834341}
   - component: {fileID: -3080898193400190494}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tooth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75,7 +75,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 497709311, guid: 7aa99c39370533c418bcebbf6cb11377, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eefe429ade9aa7d4cb6a9829d37e41dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  throwForce: 8
+  throwForce: 6
   whoAmI: 1
 --- !u!50 &7236297700905834341
 Rigidbody2D:

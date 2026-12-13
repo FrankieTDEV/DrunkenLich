@@ -27,7 +27,6 @@ public class BubbleScript : MonoBehaviour
     private void lifespanEnd()
     {
         Destroy(gameObject);
-        Instantiate(Ally[0], spawnPoint.transform.position, Quaternion.Euler(0, 0, 0));
     }
 
     private void Update()
@@ -41,7 +40,8 @@ public class BubbleScript : MonoBehaviour
         if(Input.GetMouseButtonDown(0))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            if(GetComponent<Collider2D>().OverlapPoint(mousePos)) Pop();
+            Collider2D col = GetComponent<Collider2D>();
+            if(col.OverlapPoint(mousePos) && col.CompareTag("Bubble")) Pop();
         }
     }
 
