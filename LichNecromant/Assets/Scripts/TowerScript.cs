@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class TowerScript : MonoBehaviour
@@ -16,6 +17,9 @@ public class TowerScript : MonoBehaviour
         public int unitsCount;
         public int wavesTime;
     }
+
+
+
     [SerializeField] private Wave[] waves;
     private int CurrentWave = 0;
 
@@ -31,7 +35,7 @@ public class TowerScript : MonoBehaviour
         }
         else if(gameObject.layer == enemyTower)
         {
-            InvokeRepeating("SpawnWaves", 1, wavesTime);
+            InvokeRepeating("SpawnWaves", 1, waves[CurrentWave].wavesTime);
         }
        
     }

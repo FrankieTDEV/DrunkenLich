@@ -37,7 +37,6 @@ public class BubbleScript : MonoBehaviour
         float channel = 1f - difference;
         sp.color = new Color(channel, 1f, 1f);
         //sp.color = new Color(255 - difference*255, 255, 255);
-        Debug.Log(255-difference);
     }
 
     private void OnMouseDown()
@@ -45,9 +44,9 @@ public class BubbleScript : MonoBehaviour
         Destroy(gameObject);
         if (spawnPoint != null)
         {
-            if (difference >= 0 && difference < 0.51f) Instantiate(Ally[0], spawnPoint.transform.position, Quaternion.Euler(0, 0, 0));
-            else if (difference >= 0.51f && difference < 0.75f) Instantiate(Ally[1], spawnPoint.transform.position, Quaternion.Euler(0, 0, 0));
-            else if (difference >= 0.76f) Instantiate(Ally[2], spawnPoint.transform.position, Quaternion.Euler(0, 0, 0));
+            if (difference >= 0 && difference < 0.51f) Instantiate(Ally[0], spawnPoint.transform.position, Quaternion.identity);
+            else if (difference >= 0.51f && difference < 0.75f) Instantiate(Ally[1], spawnPoint.transform.position, Quaternion.identity);
+            else if (difference >= 0.75f) Instantiate(Ally[2], spawnPoint.transform.position, Quaternion.identity);
         }
     }
 }

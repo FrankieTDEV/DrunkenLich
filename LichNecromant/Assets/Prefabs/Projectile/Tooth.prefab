@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1223477630942775437}
   - component: {fileID: 7236297700905834341}
   - component: {fileID: -3080898193400190494}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tooth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
