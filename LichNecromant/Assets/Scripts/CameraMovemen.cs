@@ -36,6 +36,8 @@ public class CameraMovement : MonoBehaviour
             HandleEdgeScroll();
             HandleZoom();
             ClampCamera();
+
+
         }
         
     }
@@ -107,5 +109,22 @@ public class CameraMovement : MonoBehaviour
         float y = minY > maxY ? bounds.center.y :Mathf.Clamp(transform.position.y,minY, maxY);
 
         transform.position = new Vector3(x,y,transform.position.z);
+    }
+
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if((collision.CompareTag("Ally") || collision.CompareTag("Enemy")) && cam.orthographicSize == minZoom)
+        {
+            collision.gameObject.GetComponent<AudioSource>().mute = false;
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ally") || collision.CompareTag("Enemy"))
+        {
+            collision.gameObject.GetComponent<AudioSource>().mute = true;
+        }
     }
 }
