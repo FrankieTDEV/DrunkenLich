@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BubbleScript : MonoBehaviour
 {
     private float difference;
 
+    private Animator _animator;
     private Rigidbody2D rb2d;
     private float lifeSpan;
     private float age = 0;
@@ -15,6 +17,7 @@ public class BubbleScript : MonoBehaviour
 
     private void Start()
     {   
+        _animator = GetComponent<Animator>();  
         rb2d = GetComponent<Rigidbody2D>();
         sp = GetComponent<SpriteRenderer>();
         lifeSpan = Random.Range(6, 8);
@@ -26,6 +29,7 @@ public class BubbleScript : MonoBehaviour
 
     private void lifespanEnd()
     {
+        Instantiate(Ally[0], spawnPoint.transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 
@@ -43,6 +47,23 @@ public class BubbleScript : MonoBehaviour
             Collider2D col = GetComponent<Collider2D>();
             if(col.OverlapPoint(mousePos) && col.CompareTag("Bubble")) Pop();
         }
+
+        if (difference >= 0.5 && difference <= 0.6)
+        {
+            _animator.SetBool("Upgarde", true);
+            Invoke(nameof(Idle), 1);
+        }
+
+        if (difference >= 0.75 && difference <= 0.86)
+        {
+            _animator.SetBool("Upgarde", true);
+            Invoke(nameof(Idle), 1);
+        }
+    }
+
+    private void Idle()
+    {
+        _animator.SetBool("Upgarde", false);
     }
 
 

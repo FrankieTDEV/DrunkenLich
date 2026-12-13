@@ -11,9 +11,13 @@ public class BeerCollecting : MonoBehaviour
     private UnitScript _unitScript;
     public int BeerHeld = 0;
 
-    private void Start()
+    private void Awake()
     {
         BeerHeld = 0;
+    }
+
+    private void Start()
+    {
         _animator = GetComponent<Animator>();
         _unitScript = GetComponent<UnitScript>();
     }

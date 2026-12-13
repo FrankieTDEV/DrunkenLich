@@ -149,6 +149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isTower: 0
   shield: 0
+  beerPuddle: {fileID: 0}
   hpText: {fileID: 0}
   shieldText: {fileID: 0}
   sprites: []
