@@ -13,11 +13,15 @@ public class TkingDamage : MonoBehaviour
     public int shield;
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private TMP_Text shieldText;
+    [SerializeField] private Sprite[] sprites;
+    private SpriteRenderer sp;
+
 
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         _unitScript = GetComponent<UnitScript>();
+        sp = GetComponent<SpriteRenderer>();
     }
 
     [SerializeField] private int hp = 15; //�.3 = 15, �.2 = 5, �.1 = 10
@@ -30,7 +34,7 @@ public class TkingDamage : MonoBehaviour
             {
                 int remainingdamage = damage - shield;
                 shield = Mathf.Max(0, shield - damage * 2);
-
+                UpdateSprites();
                 if (remainingdamage > 0) hp -= remainingdamage * 2;
             }
             else
@@ -110,5 +114,32 @@ public class TkingDamage : MonoBehaviour
 
             shieldText.text = shield.ToString() + "%";
         }
+    }
+
+    private void UpdateSprites()
+    {
+        switch (shield)
+        { 
+            case 100:
+             sp.sprite = sprites[0];
+              break;
+
+            case 70:
+                sp.sprite = sprites[1];
+                break;
+
+            case 50:
+                sp.sprite = sprites[2];
+                break;
+
+            case 20:
+                sp.sprite = sprites[3];
+                break;
+
+        }
+
+           
+
+
     }
 }
