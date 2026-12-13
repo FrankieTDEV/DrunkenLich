@@ -874,7 +874,7 @@ MonoBehaviour:
   edgeSize: 8
   zoomSpeed: 5
   minZoom: 2
-  maxZoom: 20
+  maxZoom: 12
   smoothTime: 0.1
 --- !u!1 &619394800
 GameObject:
@@ -970,7 +970,7 @@ GameObject:
   - component: {fileID: 900200205}
   - component: {fileID: 900200204}
   - component: {fileID: 900200203}
-  - component: {fileID: 900200202}
+  - component: {fileID: 900200206}
   m_Layer: 5
   m_Name: IUnderstandButton
   m_TagString: Untagged
@@ -998,19 +998,6 @@ RectTransform:
   m_AnchoredPosition: {x: -215.51, y: 220.35}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &900200202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900200200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 86e66a0b467d32490acad59e33cd8b9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panel: {fileID: 1871099216}
 --- !u!114 &900200203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1055,7 +1042,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 900200202}
+      - m_Target: {fileID: 900200206}
         m_TargetAssemblyTypeName: InitScript, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
@@ -1105,6 +1092,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 900200200}
   m_CullTransparentMesh: 1
+--- !u!114 &900200206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900200200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e66a0b467d32490acad59e33cd8b9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panel: {fileID: 1871099216}
 --- !u!1 &946989640
 GameObject:
   m_ObjectHideFlags: 0
