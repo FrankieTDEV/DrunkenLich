@@ -7,11 +7,23 @@ public class TowerScript : MonoBehaviour
     
     [SerializeField] private GameObject bubble;
     [SerializeField] private GameObject gorlishko;
+    private int wavesTime = 5;
 
-
+   
     private void Start()
     {
-        InvokeRepeating("SpawnBubble",1,Random.Range(1.5f,5));
+        int allyTower = LayerMask.NameToLayer("AllyTower");
+        int enemyTower = LayerMask.NameToLayer("EnemyTower");
+
+        if (gameObject.layer == allyTower)
+        {
+             InvokeRepeating("SpawnBubble",1,Random.Range(1.5f,5));
+        }
+        else if(gameObject.layer == enemyTower)
+        {
+            InvokeRepeating("SpawnWaves", 1, wavesTime);
+        }
+       
     }
     private void SpawnBubble()
     {
@@ -19,5 +31,10 @@ public class TowerScript : MonoBehaviour
         Instantiate(bubble,bubblePos,transform.rotation);
     }
 
+
+    private void SpawnWaves()
+    {
+
+    }
     
 }
