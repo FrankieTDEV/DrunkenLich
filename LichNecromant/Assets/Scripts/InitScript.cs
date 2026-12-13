@@ -1,12 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class InitScript: MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private AudioSource aS => GameObject.Find("Sound").GetComponent<AudioSource>();
     private CameraMovement camMove => Camera.main.GetComponent<CameraMovement>();
+    [SerializeField] private TMP_Text timerText;
+    private float timer = 0f;
 
     private void Awake()
     {
@@ -19,6 +22,15 @@ public class InitScript: MonoBehaviour
         Time.timeScale = 1f;
         camMove.canMove = true;
         aS.Play();
+
+    }
+
+    private void Update()
+    {
+        timer += Time.deltaTime;
+        int minutes = Mathf.FloorToInt(timer / 60f);
+        int seconds = Mathf.FloorToInt(timer % 60f);
+        timerText.text = ($"{minutes} : {seconds}");
 
 
     }
