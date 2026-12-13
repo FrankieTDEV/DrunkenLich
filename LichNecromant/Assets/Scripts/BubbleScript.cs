@@ -37,10 +37,16 @@ public class BubbleScript : MonoBehaviour
         float channel = 1f - difference;
         sp.color = new Color(channel, 1f, 1f);
         //sp.color = new Color(255 - difference*255, 255, 255);
-        Debug.Log(255-difference);
+        
+        if(Input.GetMouseButtonDown(0))
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            if(GetComponent<Collider2D>().OverlapPoint(mousePos)) Pop();
+        }
     }
 
-    private void OnMouseDown()
+
+    private void Pop()
     {
         Destroy(gameObject);
         if (spawnPoint != null)
