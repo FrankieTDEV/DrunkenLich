@@ -54,7 +54,7 @@ public class TkingDamage : MonoBehaviour
 
    
 
-    private void FixedUpdate()
+    private void Update()
     {
         if(isWaiting)
         {

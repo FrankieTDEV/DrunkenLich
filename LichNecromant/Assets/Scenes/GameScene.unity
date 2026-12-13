@@ -439,17 +439,17 @@ MonoBehaviour:
     - {fileID: 3894435169547196654, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
     - {fileID: 3894435169547196654, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
     - {fileID: 3894435169547196654, guid: 7ac05039054e4ff4dab701ba5212ae32, type: 3}
-    spawnDelay: 5
+    spawnDelay: 3
   - units:
     - {fileID: 3894435169547196654, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
     - {fileID: 3894435169547196654, guid: c020c42e886d01142be12c5c5594a14a, type: 3}
     - {fileID: 3894435169547196654, guid: 7ac05039054e4ff4dab701ba5212ae32, type: 3}
-    spawnDelay: 5
+    spawnDelay: 3
   - units:
     - {fileID: 3894435169547196654, guid: 0a76cc8acc2435845985e5fff768a1d9, type: 3}
     - {fileID: 3894435169547196654, guid: 7ac05039054e4ff4dab701ba5212ae32, type: 3}
     - {fileID: 3894435169547196654, guid: 7ac05039054e4ff4dab701ba5212ae32, type: 3}
-    spawnDelay: 5
+    spawnDelay: 3
 --- !u!1 &478116490
 GameObject:
   m_ObjectHideFlags: 0
@@ -1225,7 +1225,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!61 &1144287906
 BoxCollider2D:
   m_ObjectHideFlags: 0
