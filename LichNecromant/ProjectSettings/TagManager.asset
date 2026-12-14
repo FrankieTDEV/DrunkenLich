@@ -8,6 +8,8 @@ TagManager:
   - Enemy
   - EnemyTower
   - BeerPuddle
+  - Bubble
+  - AllyTower
   layers:
   - Default
   - TransparentFX

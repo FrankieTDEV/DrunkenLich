@@ -41,7 +41,7 @@ public class CutsceneSoundScript : MonoBehaviour
         yield return StartCoroutine(CutsceneEnd());
     }
 
-    private IEnumerator CutsceneEnd()
+    public IEnumerator CutsceneEnd()
     {
         while (alpha >= 0f)
         {

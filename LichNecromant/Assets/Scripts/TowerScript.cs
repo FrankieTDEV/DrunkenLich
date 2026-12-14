@@ -29,13 +29,13 @@ public class TowerScript : MonoBehaviour
         {
             InvokeRepeating("SpawnBubble", 1, Random.Range(1.5f, 5f));
         }
-        else if (gameObject.layer == enemyTower)
+        /*else if (gameObject.layer == enemyTower)
         {
             if (waves.Length > 0)
             {
                 InvokeRepeating("SpawnWaves", 1, waves[CurrentWave].wavesTime);
             }
-        }
+        }*/
     }
 
     private void SpawnBubble()

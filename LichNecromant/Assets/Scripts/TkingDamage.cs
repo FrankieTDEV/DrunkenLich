@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class TkingDamage : MonoBehaviour
 {
+    private int i = 0;
     public bool isTower;
     private Rigidbody2D rb;
     private UnitScript _unitScript;
@@ -111,9 +112,13 @@ public class TkingDamage : MonoBehaviour
     {
         CancelInvoke(nameof(EnableMovement));
         Destroy(gameObject);
-        if (beerPuddle != null)
+        if (i == 0)
         {
-            Instantiate(beerPuddle, new Vector2(transform.position.x, -4.83f), Quaternion.identity);
+            if (beerPuddle != null)
+            {
+                Instantiate(beerPuddle, new Vector2(transform.position.x, -4.83f), Quaternion.identity);
+                i++;
+            }
         }
         if(isTower) SceneManager.LoadScene(0);
                

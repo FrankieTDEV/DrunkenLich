@@ -15,7 +15,7 @@ public class MenuButtons : MonoBehaviour
 
    public void OnClick()
     {
-        if(isPlay)SceneManager.LoadScene(1);
+        if(isPlay)SceneManager.LoadScene(2);
         else if(isExit) Application.Quit();
         else if(isCredits)  creditsPanel.SetActive(true);
         else if(isPanelExit) creditsPanel.SetActive(false);        
