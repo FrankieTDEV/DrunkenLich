@@ -60,7 +60,8 @@ public class TkingDamage : MonoBehaviour
 
     private void Update()
     {
-        if(isWaiting)
+        UpdateSprites();
+        if (isWaiting)
         {
             rb.velocity = Vector2.zero;
         }
