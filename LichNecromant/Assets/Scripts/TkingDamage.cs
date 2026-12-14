@@ -19,6 +19,12 @@ public class TkingDamage : MonoBehaviour
     [SerializeField] private Sprite[] sprites;
     private SpriteRenderer sp;
     private Animator _animator;
+    [SerializeField] private GameObject LoosePanel;
+    [SerializeField] private GameObject WinPanel;
+    private bool isDying = false;
+    private AudioSource ad;
+    public AudioClip looseClip;
+
 
     private void Start()
     {
@@ -26,6 +32,7 @@ public class TkingDamage : MonoBehaviour
             rb = GetComponent<Rigidbody2D>();
         _unitScript = GetComponent<UnitScript>();
         sp = GetComponent<SpriteRenderer>();
+        ad = GameObject.Find("Sound").GetComponent<AudioSource>();
     }
 
     [SerializeField] public int hp = 15; //�.3 = 15, �.2 = 5, �.1 = 10
@@ -69,8 +76,12 @@ public class TkingDamage : MonoBehaviour
           
         if(hp <= 0)
             {
-            _unitScript.canMove = false;
-            Invoke(nameof(Die), 0.5f); 
+            if(_unitScript != null)_unitScript.canMove = false;
+            if(!isDying)
+            {
+                Invoke(nameof(Die), 0.5f); 
+            }
+           
             
             }
 
@@ -121,7 +132,20 @@ public class TkingDamage : MonoBehaviour
                 i++;
             }
         }
-        if(isTower) SceneManager.LoadScene(0);
+        if(isTower)
+        {
+            if (gameObject.CompareTag("AllyTower"))
+            {
+                LoosePanel.SetActive(true);
+                ad.PlayOneShot(looseClip);
+                Time.timeScale = 0f;
+            }
+            else if(gameObject.CompareTag("EnemyTower"))
+            {
+                WinPanel.SetActive(true);
+                Time.timeScale = 0f;
+            }
+        }
                
 
     }
@@ -130,7 +154,7 @@ public class TkingDamage : MonoBehaviour
     {
         if(isTower)
         {
-            int precenthp = hp / 20 * 100;
+            int precenthp = hp * 100 / 20;
             hpText.text = precenthp.ToString() + "%";
 
             shieldText.text = shield.ToString() + "%";

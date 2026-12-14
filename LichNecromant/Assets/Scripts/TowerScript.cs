@@ -18,7 +18,11 @@ public class TowerScript : MonoBehaviour
 
     [SerializeField] private Wave[] waves;
 
+
+
     private int CurrentWave = 0;
+
+
 
     private void Start()
     {
@@ -53,22 +57,21 @@ public class TowerScript : MonoBehaviour
         if (waves.Length == 0)
             return;
 
+
+
         Wave currentWave = waves[CurrentWave];
 
         if (currentWave.units == null || currentWave.units.Length == 0)
             return;
 
+
+
         for (int i = 0; i < currentWave.unitsCount; i++)
         {
-            GameObject randomUnit = currentWave.units[
-                Random.Range(0, currentWave.units.Length)
-            ];
+            GameObject randomUnit = currentWave.units[  Random.Range(0, currentWave.units.Length)];
+              
 
-            Instantiate(
-                randomUnit,
-                gorlishko.transform.position,
-                transform.rotation
-            );
+            Instantiate( randomUnit, gorlishko.transform.position,transform.rotation);
         }
 
         CurrentWave++;
@@ -76,6 +79,8 @@ public class TowerScript : MonoBehaviour
         if (CurrentWave >= waves.Length)
         {
             CurrentWave = 0;
+
+
         }
     }
 
@@ -84,5 +89,7 @@ public class TowerScript : MonoBehaviour
     {
         CancelInvoke("SpawnWaves");
         InvokeRepeating("SpawnWaves", newCoolDown, newCoolDown);
+
+
     }
 }
