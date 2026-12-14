@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class skipButton : MonoBehaviour
 {
-    [SerializeField] private CutsceneSoundScript _cutscene;
+  
 
     public void Skip()
     {
-        _cutscene.CutsceneEnd();
+        SceneManager.LoadScene(1);
     }
 }

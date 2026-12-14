@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: KasablankaCompany
+  companyName: CoolCompanyName
   productName: LichNecromant
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -161,7 +161,7 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Standalone: com.KasablankaCompany.LichNecromant
+    Standalone: com.CoolCompanyName.LichNecromant
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -286,7 +286,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: 0f79d8f3e1be7fb499ee77c083df322a, type: 3}
+      m_Icon: {fileID: 2800000, guid: 09eb4875da450794694be245582b9e2c, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0

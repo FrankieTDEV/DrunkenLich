@@ -749,6 +749,7 @@ MonoBehaviour:
   isCredits: 0
   isPanelExit: 0
   creditsPanel: {fileID: 0}
+  isMenu: 0
 --- !u!1 &382722063
 GameObject:
   m_ObjectHideFlags: 0
@@ -900,6 +901,7 @@ MonoBehaviour:
   isCredits: 1
   isPanelExit: 0
   creditsPanel: {fileID: 189506328}
+  isMenu: 0
 --- !u!1 &413269645
 GameObject:
   m_ObjectHideFlags: 0
@@ -1377,6 +1379,7 @@ MonoBehaviour:
   isCredits: 0
   isPanelExit: 1
   creditsPanel: {fileID: 189506328}
+  isMenu: 0
 --- !u!114 &1157464446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1752,10 +1755,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isPlay: 0
-  isExit: 0
+  isExit: 1
   isCredits: 0
   isPanelExit: 0
   creditsPanel: {fileID: 0}
+  isMenu: 0
 --- !u!1 &1409625621
 GameObject:
   m_ObjectHideFlags: 0
