@@ -13,7 +13,7 @@ public class EnemyWaver : MonoBehaviour
 
     private void Start()
     {
-        InvokeRepeating(nameof(StartWave), 0, 2);
+        InvokeRepeating(nameof(StartWave), 0, 3);
     }
 
     private void StartWave() 
