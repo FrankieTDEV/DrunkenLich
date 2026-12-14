@@ -10,6 +10,7 @@ public class UnitScript : MonoBehaviour
     public int direction = 1;
 
     [Header("links")]
+    private DrinkBeer _drinkBeer;
     private SpriteRenderer _spriteRenderer;
     private TkingDamage _tkingDamage;
     private Rigidbody2D _rb;
@@ -20,6 +21,7 @@ public class UnitScript : MonoBehaviour
 
     private void Start()
     {
+        _drinkBeer = GameObject.Find("HomeBase").GetComponent<DrinkBeer>();
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _tkingDamage = GetComponent<TkingDamage>();
         _rb = GetComponent<Rigidbody2D>();
@@ -31,7 +33,7 @@ public class UnitScript : MonoBehaviour
         {
              _rb.velocity = new Vector2(speed * direction, _rb.velocity.y);
         }
-       
+        
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -72,5 +74,67 @@ public class UnitScript : MonoBehaviour
         _spriteRenderer.flipX = true;
         direction = -1;
         speed = 5;
+    }
+
+    public void TakeBuffAlly()
+    {
+        if (gameObject.CompareTag("Ally"))
+        {
+            if (_drinkBeer.buffIndex[1] == 3)
+            {
+                if (_drinkBeer.buffIndex[2] == 6)
+                {
+                    damage *= (int)1.5f;
+                }
+                else damage *= 2;
+            }
+            else if (_drinkBeer.buffIndex[1] == 4)
+            {
+                if (_drinkBeer.buffIndex[2] == 6)
+                {
+                    speed *= 1.5f;
+                }
+                else speed *= 2;
+            }
+            else if (_drinkBeer.buffIndex[1] == 5)
+            {
+                if (_drinkBeer.buffIndex[2] == 6)
+                {
+                    _tkingDamage.hp *= (int)1.5f;
+                }
+                else _tkingDamage.hp *= 2;
+            }
+        }
+    }
+
+    public void TakeBuffEnemy()
+    {
+        if (gameObject.CompareTag("Enemy"))
+        {
+            if (_drinkBeer.buffIndex[1] == 3)
+            {
+                if (_drinkBeer.buffIndex[2] == 6)
+                {
+                    damage = Mathf.RoundToInt(damage * 1.5f);
+                }
+                else damage *= 2;
+            }
+            else if (_drinkBeer.buffIndex[1] == 4)
+            {
+                if (_drinkBeer.buffIndex[2] == 6)
+                {
+                    speed *= 1.5f;
+                }
+                else speed *= 2;
+            }
+            else if (_drinkBeer.buffIndex[1] == 5)
+            {
+                if (_drinkBeer.buffIndex[2] == 6)
+                {
+                    _tkingDamage.hp = Mathf.RoundToInt(_tkingDamage.hp * 1.5f);
+                }
+                else _tkingDamage.hp *= 2;
+            }
+        }
     }
 }

@@ -28,7 +28,7 @@ public class TkingDamage : MonoBehaviour
         sp = GetComponent<SpriteRenderer>();
     }
 
-    [SerializeField] private int hp = 15; //�.3 = 15, �.2 = 5, �.1 = 10
+    [SerializeField] public int hp = 15; //�.3 = 15, �.2 = 5, �.1 = 10
 
     public void TakeDamage(int damage, Vector2 attackerPosition)
     {
