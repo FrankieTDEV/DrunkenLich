@@ -139,10 +139,14 @@ public class TkingDamage : MonoBehaviour
 
     private void UpdateSprites()
     {
-        if (shield <= 0) sp.sprite = sprites[0];
-        else if (shield > 0 && shield < 26) sp.sprite = sprites[1];
-        else if (shield > 25 && shield < 51) sp.sprite = sprites[2];
-        else if (shield > 50 && shield < 76) sp.sprite = sprites[3];
-        else if (shield > 75) sp.sprite = sprites[4];
+        if (sprites.Length > 0)
+        {
+
+            if (shield <= 0) sp.sprite = sprites[0];
+            else if (shield > 0 && shield < 26) sp.sprite = sprites[1];
+            else if (shield > 25 && shield < 51) sp.sprite = sprites[2];
+            else if (shield > 50 && shield < 76) sp.sprite = sprites[3];
+            else if (shield > 75) sp.sprite = sprites[4];
+        }
     }
 }

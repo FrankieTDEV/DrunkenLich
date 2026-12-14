@@ -23,7 +23,6 @@ public class DrinkBeer : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(_animator.GetInteger("rolling"));
         if (Input.GetMouseButtonDown(0))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
