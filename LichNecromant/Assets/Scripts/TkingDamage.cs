@@ -136,9 +136,7 @@ public class TkingDamage : MonoBehaviour
         {
             if (gameObject.CompareTag("AllyTower"))
             {
-                LoosePanel.SetActive(true);
-                ad.PlayOneShot(looseClip);
-                Time.timeScale = 0f;
+                SceneManager.LoadScene(3);
             }
             else if(gameObject.CompareTag("EnemyTower"))
             {

@@ -7,6 +7,7 @@ public class BubbleScript : MonoBehaviour
 {
     private float difference;
 
+    private FaceAnimScript _faceAnimScript;
     private Animator _animator;
     private Rigidbody2D rb2d;
     private float lifeSpan;
@@ -17,6 +18,7 @@ public class BubbleScript : MonoBehaviour
 
     private void Start()
     {   
+        _faceAnimScript = GameObject.Find("Litch").GetComponent<FaceAnimScript>();
         _animator = GetComponent<Animator>();  
         rb2d = GetComponent<Rigidbody2D>();
         sp = GetComponent<SpriteRenderer>();
@@ -31,6 +33,7 @@ public class BubbleScript : MonoBehaviour
     {
         Instantiate(Ally[0], spawnPoint.transform.position, Quaternion.identity);
         Destroy(gameObject);
+        _faceAnimScript.StartCoroutine(nameof(_faceAnimScript.Spawning));
     }
 
     private void Update()
@@ -76,6 +79,6 @@ public class BubbleScript : MonoBehaviour
             else if (difference >= 0.51f && difference < 0.75f) Instantiate(Ally[1], spawnPoint.transform.position, Quaternion.identity);
             else if (difference >= 0.75f) Instantiate(Ally[2], spawnPoint.transform.position, Quaternion.identity);
         }
-        
+        _faceAnimScript.StartCoroutine(nameof(_faceAnimScript.Spawning));
     }
 }

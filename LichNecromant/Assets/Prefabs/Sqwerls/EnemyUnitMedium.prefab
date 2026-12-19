@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6445248654938283454}
   - component: {fileID: 652418705260511567}
   - component: {fileID: -6940926520717100694}
+  - component: {fileID: 1526443083258649951}
   m_Layer: 6
   m_Name: EnemyUnitMedium
   m_TagString: Enemy
@@ -127,6 +128,9 @@ MonoBehaviour:
   hpText: {fileID: 0}
   shieldText: {fileID: 0}
   sprites: []
+  LoosePanel: {fileID: 0}
+  WinPanel: {fileID: 0}
+  looseClip: {fileID: 0}
   hp: 15
 --- !u!50 &4710620320868680084
 Rigidbody2D:
@@ -366,6 +370,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1526443083258649951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3894435169547196654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4347f808f672fec4f82db1acc56e71a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _throwrLimit: {fileID: 0}
 --- !u!1 &9184868345656075685
 GameObject:
   m_ObjectHideFlags: 0
